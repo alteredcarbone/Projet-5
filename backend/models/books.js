@@ -21,4 +21,4 @@ BookSchema.set('toJSON', {
 });
 
 
-module.exports = mongoose.model('Thing', BookSchema);
+module.exports = mongoose.model('Book' , BookSchema);
