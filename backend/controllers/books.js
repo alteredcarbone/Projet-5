@@ -109,6 +109,8 @@ exports.addRating = (req, res) => {
             const sum = book.ratings.reduce((acc, r) => acc + r.grade, 0);
             book.averageRating = sum / book.ratings.length;
 
+            book.averageRating = Math.round(book.averageRating * 10) / 10;
+
             return book.save()
                 .then( updated => res.status(200).json(updated))
             .catch(error => res.status(400).json({error}));
